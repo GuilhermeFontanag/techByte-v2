@@ -33,7 +33,7 @@ public class ProdutoService {
     }
     public boolean atualizarProduto(Long id, String nome, String descricao, BigDecimal preco) {
         if (id == null || id <= 0) {
-            throw new IllegalArgumentException("ID valido para atualizacao")
+            throw new IllegalArgumentException("ID valido para atualizacao");
 
         }
 

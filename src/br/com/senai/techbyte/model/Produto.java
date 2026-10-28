@@ -4,36 +4,27 @@ import java.math.BigDecimal;
 import java.util.Objects;
 
 public class Produto {
+    private Long id;
+    private String nome;
+    private String descricao;
+    private BigDecimal preco;
 
-private long id;
-private String nome;
-private String descricao;
-private BigDecimal preco;
+    public Produto() {
+    }
 
-
-    public Produto(BigDecimal preco, String trim, String trimmed, BigDecimal bigDecimal){}
-
-    public Produto(BigDecimal preco, String descricao, String nome, long id) {
-        this.preco = preco;
-        this.descricao = descricao;
-        this.nome = nome;
+    public Produto(Long id, String nome, String descricao, BigDecimal preco) {
         this.id = id;
-    }
-
-    public BigDecimal getPreco() {
-        return preco;
-    }
-
-    public void setPreco(BigDecimal preco) {
+        this.nome = nome;
+        this.descricao = descricao;
         this.preco = preco;
     }
 
-    public String getDescricao() {
-        return descricao;
+    public Long getId() {
+        return id;
     }
 
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getNome() {
@@ -44,22 +35,29 @@ private BigDecimal preco;
         this.nome = nome;
     }
 
-    public long getId() {
-        return id;
+    public String getDescricao() {
+        return descricao;
     }
 
-    public void setId(long id) {
-        this.id = id;
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
+    }
+
+    public BigDecimal getPreco() {
+        return preco;
+    }
+
+    public void setPreco(BigDecimal preco) {
+        this.preco = preco;
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if(this == obj) return true;
-        if(obj == null || getClass() != obj.getClass()) return false;
-        Produto produto = (Produto) obj;
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Produto produto = (Produto) o;
         return Objects.equals(id, produto.id);
     }
-
 
     @Override
     public int hashCode() {
